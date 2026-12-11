@@ -11,6 +11,16 @@
   --font-sans: var(--font-jakarta-sans);
   --font-jakarta-sans: var(--font-jakarta-sans);
   --font-mono: var(--font-plex-mono);
+
+  /* --i on the element sets its step in the cascade (80ms apart). */
+  --animate-hero-in: hero-in 500ms cubic-bezier(0.23, 1, 0.32, 1)
+    calc(var(--i, 0) * 80ms) both;
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
 }
 
 @media (prefers-color-scheme: dark) {

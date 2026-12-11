@@ -1,6 +1,12 @@
 "use client";
-import { useScroll, useReducedMotion, useMotionValueEvent, motion } from "motion/react";
-import React, { useEffect, useRef, useState } from "react";
+import {
+  useScroll,
+  useReducedMotion,
+  useMotionValue,
+  useMotionValueEvent,
+  motion,
+} from "motion/react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 
 import { getTimelineStep } from "@/lib/timeline-progress";
 
@@ -19,20 +25,29 @@ interface TimelineProps {
 
 export const Timeline = ({ data, heading, description, controls }: TimelineProps) => {
   const ref = useRef<HTMLOListElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
   const markerPositions = useRef<number[]>([]);
+  // List top (document px) and the viewport line the progress tip rides on.
+  const track = useRef({ top: 0, anchor: 0 });
   const [height, setHeight] = useState(0);
   const [activeStep, setActiveStep] = useState(-1);
   const reducedMotion = useReducedMotion();
+  const progress = useMotionValue(0);
+  const { scrollY } = useScroll();
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start 10%", "end end"],
-  });
+  const update = useCallback(
+    (y: number) => {
+      const length = markerPositions.current.at(-1) ?? 0;
+      const reached = Math.min(
+        Math.max(y + track.current.anchor - track.current.top, 0),
+        length,
+      );
+      progress.set(length ? reached / length : 0);
+      setActiveStep(getTimelineStep(progress.get(), markerPositions.current, length));
+    },
+    [progress],
+  );
 
-  useMotionValueEvent(scrollYProgress, "change", (progress) => {
-    setActiveStep(getTimelineStep(progress, markerPositions.current, height));
-  });
+  useMotionValueEvent(scrollY, "change", update);
 
   // Filtering can move markers without changing the list's total height.
   useEffect(() => {
@@ -48,16 +63,27 @@ export const Timeline = ({ data, heading, description, controls }: TimelineProps
           return rect.top - bounds.top + rect.height / 2;
         },
       );
-      setHeight(bounds.height);
-      setActiveStep(
-        getTimelineStep(scrollYProgress.get(), markerPositions.current, bounds.height),
-      );
+      const last = markerPositions.current.at(-1) ?? 0;
+      const top = bounds.top + window.scrollY;
+      // The tip sits at mid-screen, or lower when the page can't scroll the
+      // last marker that far up — so the line always completes on the last dot.
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const lastAtBottom = top + last - maxScroll;
+      track.current = {
+        top,
+        anchor: Math.min(Math.max(window.innerHeight / 2, lastAtBottom), window.innerHeight),
+      };
+      setHeight(last);
+      update(window.scrollY);
     };
 
     measure();
 
+    // Page height (not just the list) decides how far the last marker can rise.
     const resizeObserver = new ResizeObserver(() => measure());
     resizeObserver.observe(el);
+    resizeObserver.observe(document.body);
+    window.addEventListener("resize", measure);
 
     // Webfonts loading in can reflow the text after the initial mount
     // (more noticeable on mobile, where lines wrap more), so re-measure
@@ -66,11 +92,12 @@ export const Timeline = ({ data, heading, description, controls }: TimelineProps
 
     return () => {
       resizeObserver.disconnect();
+      window.removeEventListener("resize", measure);
     };
-  }, [data, scrollYProgress]);
+  }, [data, update]);
 
   return (
-    <div className="w-full bg-background text-foreground" ref={containerRef}>
+    <div className="w-full bg-background text-foreground">
       {(heading || description || controls) && (
         <div className="mx-auto max-w-5xl px-5 pt-16 pb-12 sm:px-8 md:pt-20 md:pb-16">
           {heading && (
@@ -111,7 +138,7 @@ export const Timeline = ({ data, heading, description, controls }: TimelineProps
                         opacity: reached ? 1 : 0,
                         transform: current ? "scale(1.25)" : "scale(1)",
                       }}
-                      className="absolute inset-0 rounded-full bg-foreground shadow-[0_0_10px_var(--foreground)] transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none"
+                      className="absolute inset-0 rounded-full bg-foreground dark:shadow-[0_0_10px_var(--foreground)] transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none"
                     />
                   </div>
                 </div>
@@ -135,13 +162,13 @@ export const Timeline = ({ data, heading, description, controls }: TimelineProps
           style={{
             height: height + "px",
           }}
-          className="pointer-events-none absolute top-0 left-9 w-0.5 -translate-x-1/2 bg-foreground/15 sm:left-12"
+          className="pointer-events-none absolute top-0 left-9 max-h-full w-0.5 -translate-x-1/2 bg-foreground/15 sm:left-12"
         >
           <motion.div
             style={{
-              scaleY: reducedMotion ? 1 : scrollYProgress,
+              scaleY: reducedMotion ? 1 : progress,
             }}
-            className="absolute inset-0 origin-top bg-foreground shadow-[0_0_12px_var(--foreground)]"
+            className="absolute inset-0 origin-top bg-foreground dark:shadow-[0_0_12px_var(--foreground)]"
           />
         </div>
       </div>

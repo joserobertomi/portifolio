@@ -1,24 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { FlipWords } from "@/components/ui/flip-words";
 import TimelineSection from "@/components/timeline-section";
-
-const roles = [
-  "engenheiro de software",
-  "empreendedor",
-  "inovador serial",
-  "movido por impacto",
-  "orientado a dados",
-  "construindo com IA",
-  "criando agentes",
-];
 
 export const metadata: Metadata = {
   title: "Sobre | José Roberto",
   description:
     "Engenheiro de software em Goiânia. Conheça minha trajetória em inteligência artificial aplicada, engenharia de dados, pesquisa e desenvolvimento de produtos.",
 };
+
+// Hero items fade up in sequence; `--i` sets each item's place in the cascade.
+const heroIn = "motion-safe:animate-hero-in";
 
 const bioLinkClass =
   "inline-flex min-h-11 items-center whitespace-nowrap underline decoration-dotted underline-offset-4 transition-opacity duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] pointer-fine:hover:opacity-80 motion-reduce:transition-none";
@@ -37,25 +29,36 @@ export default function Home() {
             alt="José Roberto Mendonça"
             width={200}
             height={200}
-            className="h-32 w-32 shrink-0 rounded-full object-cover sm:h-40 sm:w-40 lg:h-48 lg:w-48"
+            style={{ "--i": 0 } as React.CSSProperties}
+            className={`h-32 w-32 shrink-0 rounded-full object-cover sm:h-40 sm:w-40 lg:h-48 lg:w-48 ${heroIn}`}
           />
           <div className="flex min-w-0 flex-col gap-5">
-            <h1 className="flex flex-col items-center gap-1 text-4xl font-medium tracking-tight md:items-start md:text-5xl lg:flex-row lg:flex-wrap lg:items-center lg:gap-2">
-              <span>José Roberto,</span>
-              <FlipWords
-                words={roles}
-                sizeMode="stable"
-                className="text-2xl font-medium sm:text-4xl lg:text-5xl"
-              />
-            </h1>
-            <p className="mx-auto max-w-lg text-base leading-relaxed text-foreground/80 md:mx-0">
+            <div className="flex flex-col gap-2">
+              <h1
+                style={{ "--i": 1 } as React.CSSProperties}
+                className={`text-4xl font-medium tracking-tight md:text-5xl ${heroIn}`}
+              >
+                José Roberto Mendonça
+              </h1>
+              <p
+                style={{ "--i": 2 } as React.CSSProperties}
+                className={`text-xl text-foreground/70 md:text-2xl ${heroIn}`}
+              >
+                Engenheiro de software e empreendedor
+              </p>
+            </div>
+            <p
+              style={{ "--i": 3 } as React.CSSProperties}
+              className={`mx-auto max-w-xl text-base leading-relaxed text-foreground/80 md:mx-0 ${heroIn}`}
+            >
               Sempre gostei de entender como as coisas funcionam e imaginar como
-              poderiam funcionar melhor. Na tecnologia, encontrei uma forma de
+              poderiam ser melhoradas. Na tecnologia, encontrei uma forma de
               transformar essa curiosidade em ferramentas que ajudem pessoas.
             </p>
             <nav
               aria-label="Links do perfil"
-              className="flex flex-wrap items-center justify-center gap-x-3 text-sm md:justify-start"
+              style={{ "--i": 4 } as React.CSSProperties}
+              className={`flex flex-wrap items-center justify-center gap-x-3 text-sm md:justify-start ${heroIn}`}
             >
               <a href="#trajetoria" className={bioLinkClass}>
                 Trajetória

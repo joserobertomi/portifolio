@@ -16,6 +16,15 @@ export interface TimelineEvent {
 
 export const timeline: TimelineEvent[] = [
   {
+    category: "Conquistas",
+    date: "nov. 2026",
+    title: "3º lugar na Olimpíada Brasileira de IA Aplicada",
+    institution: "Olimpíada Brasileira de IA Aplicada · Colégio Verum",
+    description: [
+      "Como mentor, levei a equipe do Colégio Verum ao 3º lugar da olimpíada. Cada integrante, eu incluído, recebeu R$ 6 mil e um intercâmbio de 30 dias no exterior.",
+    ],
+  },
+  {
     category: "Pesquisa",
     date: "out. 2026",
     title: "Pesquisador voluntário",
@@ -30,10 +39,10 @@ export const timeline: TimelineEvent[] = [
     date: "ago. 2026",
     title: "Mentoria em inteligência artificial",
     institution: "Colégio Verum",
-    period: "ago. 2026 – atual",
+    period: "ago. 2026 – nov. 2026",
     description: [
-      "Oriento estudantes na Olimpíada de Inteligência Artificial Aplicada. Apoio as equipes na compreensão dos desafios, na organização do trabalho e na construção de soluções próprias em visão computacional, processamento de linguagem natural e aprendizado de máquina.",
-      "Uma equipe sob minha mentoria avançou para a segunda fase da competição, ficando entre as 50 melhores.",
+      "Orientei estudantes na Olimpíada Brasileira de IA Aplicada. Apoiei as equipes na compreensão dos desafios, na organização do trabalho e na construção de soluções próprias em visão computacional, processamento de linguagem natural e aprendizado de máquina.",
+      "A equipe que orientei ficou em 3º lugar na olimpíada. Cada integrante, eu incluído, recebeu R$ 6 mil e um intercâmbio de 30 dias no exterior.",
     ],
   },
   {

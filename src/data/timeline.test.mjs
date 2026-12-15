@@ -26,6 +26,7 @@ const expectedTitles = {
     "Ciência da Computação",
   ],
   Conquistas: [
+    "3º lugar na Olimpíada Brasileira de IA Aplicada",
     "Prata nacional na Olimpíada Brasileira de Robótica",
     "Robótica, programação e a primeira conquista em equipe",
   ],

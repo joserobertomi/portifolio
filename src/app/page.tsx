@@ -26,7 +26,7 @@ export default function Home() {
         aria-label="Sobre José Roberto"
         className="flex min-h-svh w-full items-center justify-center overflow-x-clip px-5 pt-12 pb-24 sm:pt-28 sm:pb-16"
       >
-        <div className="flex w-full max-w-4xl flex-col items-center gap-8 text-center md:flex-row md:text-left lg:gap-10">
+        <div className="flex max-w-4xl flex-col items-center gap-8 text-center md:flex-row md:text-left lg:gap-10">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/jose-roberto.jpg"

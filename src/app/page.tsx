@@ -2,12 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import TimelineSection from "@/components/timeline-section";
+import { currentMonthIndex } from "@/data/timeline";
 
 export const metadata: Metadata = {
   title: "Sobre | José Roberto",
   description:
     "Engenheiro de software em Goiânia. Conheça minha trajetória em inteligência artificial aplicada, engenharia de dados, pesquisa e desenvolvimento de produtos.",
 };
+
+// Regenerate daily so ongoing durations ("1 ano e 3 meses") stay current.
+export const revalidate = 86400;
 
 // Hero items fade up in sequence; `--i` sets each item's place in the cascade.
 const heroIn = "motion-safe:animate-hero-in";
@@ -101,7 +105,7 @@ export default function Home() {
         </div>
       </section>
 
-      <TimelineSection />
+      <TimelineSection now={currentMonthIndex()} />
     </>
   );
 }

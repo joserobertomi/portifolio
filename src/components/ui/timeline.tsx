@@ -12,7 +12,7 @@ import { getTimelineStep } from "@/lib/timeline-progress";
 
 interface TimelineEntry {
   id: string;
-  title: string;
+  title: React.ReactNode;
   content: React.ReactNode;
 }
 
@@ -148,9 +148,6 @@ export const Timeline = ({ data, heading, description, controls }: TimelineProps
                   </p>
                 </div>
                 <div className="relative min-w-0 flex-1">
-                  <p className="mb-3 text-sm font-medium text-foreground/70 md:hidden">
-                    {item.title}
-                  </p>
                   {item.content}
                 </div>
               </li>

@@ -14,16 +14,8 @@ export interface TimelineEvent {
   description: string[];
 }
 
+// Ongoing first, then by end date, newest first.
 export const timeline: TimelineEvent[] = [
-  {
-    category: "Conquistas",
-    date: "nov. 2026",
-    title: "3º lugar na Olimpíada Brasileira de IA Aplicada",
-    institution: "Olimpíada Brasileira de IA Aplicada · Colégio Verum",
-    description: [
-      "Como mentor, levei a equipe do Colégio Verum ao 3º lugar da olimpíada. Cada integrante, eu incluído, recebeu R$ 6 mil e um intercâmbio de 30 dias no exterior.",
-    ],
-  },
   {
     category: "Pesquisa",
     date: "out. 2026",
@@ -32,17 +24,6 @@ export const timeline: TimelineEvent[] = [
     period: "out. 2026 – atual",
     description: [
       "Desde outubro de 2026, participo do PMI Goiás como pesquisador voluntário na área de ciência e tecnologia.",
-    ],
-  },
-  {
-    category: "Experiência",
-    date: "ago. 2026",
-    title: "Mentoria em inteligência artificial",
-    institution: "Colégio Verum",
-    period: "ago. 2026 – nov. 2026",
-    description: [
-      "Orientei estudantes na Olimpíada Brasileira de IA Aplicada. Apoiei as equipes na compreensão dos desafios, na organização do trabalho e na construção de soluções próprias em visão computacional, processamento de linguagem natural e aprendizado de máquina.",
-      "A equipe que orientei ficou em 3º lugar na olimpíada. Cada integrante, eu incluído, recebeu R$ 6 mil e um intercâmbio de 30 dias no exterior.",
     ],
   },
   {
@@ -66,6 +47,36 @@ export const timeline: TimelineEvent[] = [
       "Como engenheiro de software, atuo no desenvolvimento de novos produtos e na gestão de projetos de inovação, conectando objetivos de negócio, decisões técnicas e entregas.",
       "Trabalhei na SADI Indústria, com visão computacional e IoT para acompanhar ativos, colaboradores e o uso de EPIs, e no Transporte Inteligente, uma solução de localização e logística para a segurança de alunos no transporte escolar.",
       "Também montei um time de agentes de IA para planejamento de conteúdo, copywriting e acompanhamento de indicadores de marketing. No MedScript, participei de uma solução para apoiar médicos e facilitar a jornada do paciente.",
+    ],
+  },
+  {
+    category: "Formação",
+    date: "mar. 2022",
+    title: "Ciência da Computação",
+    institution: "Instituto Federal de Goiás",
+    period: "mar. 2022 – dez. 2026",
+    description: [
+      "Em março de 2022, iniciei o bacharelado em Ciência da Computação no IFG. A graduação reúne minha formação em programação, redes de computadores e bancos de dados às experiências de pesquisa e desenvolvimento de produtos.",
+    ],
+  },
+  {
+    category: "Conquistas",
+    date: "nov. 2026",
+    title: "3º lugar na Olimpíada Brasileira de IA Aplicada",
+    institution: "Olimpíada Brasileira de IA Aplicada · Colégio Verum",
+    description: [
+      "Como mentor, levei a equipe do Colégio Verum ao 3º lugar da olimpíada. Cada integrante, eu incluído, recebeu R$ 6 mil e um intercâmbio de 30 dias no exterior.",
+    ],
+  },
+  {
+    category: "Experiência",
+    date: "ago. 2026",
+    title: "Mentoria em inteligência artificial",
+    institution: "Colégio Verum",
+    period: "ago. 2026 – nov. 2026",
+    description: [
+      "Orientei estudantes na Olimpíada Brasileira de IA Aplicada. Apoiei as equipes na compreensão dos desafios, na organização do trabalho e na construção de soluções próprias em visão computacional, processamento de linguagem natural e aprendizado de máquina.",
+      "A equipe que orientei ficou em 3º lugar na olimpíada. Cada integrante, eu incluído, recebeu R$ 6 mil e um intercâmbio de 30 dias no exterior.",
     ],
   },
   {
@@ -126,16 +137,6 @@ export const timeline: TimelineEvent[] = [
     ],
   },
   {
-    category: "Formação",
-    date: "mar. 2022",
-    title: "Ciência da Computação",
-    institution: "Instituto Federal de Goiás",
-    period: "mar. 2022 – 2026",
-    description: [
-      "Em março de 2022, iniciei o bacharelado em Ciência da Computação no IFG. A graduação reúne minha formação em programação, redes de computadores e bancos de dados às experiências de pesquisa e desenvolvimento de produtos.",
-    ],
-  },
-  {
     category: "Conquistas",
     date: "dez. 2021",
     title: "Prata nacional na Olimpíada Brasileira de Robótica",
@@ -159,4 +160,53 @@ export function filterTimeline(category: string) {
   return timeline.filter(
     (event) => category === "Tudo" || event.category === category,
   );
+}
+
+const months = [
+  "jan.",
+  "fev.",
+  "mar.",
+  "abr.",
+  "mai.",
+  "jun.",
+  "jul.",
+  "ago.",
+  "set.",
+  "out.",
+  "nov.",
+  "dez.",
+];
+
+// "out. 2025" -> months since year 0, so two dates subtract into a span.
+function monthIndex(date: string) {
+  const [month, year] = date.split(" ");
+  const index = months.indexOf(month);
+  if (index < 0) throw new Error(`Unknown month in "${date}"`);
+  return Number(year) * 12 + index;
+}
+
+export function currentMonthIndex(now = new Date()) {
+  return now.getFullYear() * 12 + now.getMonth();
+}
+
+// Side label: when it ended ("Atual" while ongoing) over when it started.
+export function timelineRange({ period, date }: TimelineEvent) {
+  if (!period) return { end: date };
+  const [start, end] = period.split(" – ");
+  return { start, end: end === "atual" ? "Atual" : end };
+}
+
+// Counts both the first and last month, like LinkedIn: set. 2024 – ago. 2025 is 1 ano.
+export function timelineDuration({ period }: TimelineEvent, now: number) {
+  if (!period) return undefined;
+  const [start, end] = period.split(" – ");
+  const total =
+    (end === "atual" ? now : monthIndex(end)) - monthIndex(start) + 1;
+  const years = Math.floor(total / 12);
+  const rest = total % 12;
+  const parts = [
+    years && `${years} ${years === 1 ? "ano" : "anos"}`,
+    rest && `${rest} ${rest === 1 ? "mês" : "meses"}`,
+  ].filter(Boolean);
+  return parts.join(" e ");
 }

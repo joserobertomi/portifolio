@@ -1,6 +1,6 @@
+// Also the résumé weight that breaks ties between equal dates, heaviest first.
 export const timelineCategories = [
   "Experiência",
-  "Pesquisa",
   "Formação",
   "Conquistas",
 ] as const;
@@ -11,13 +11,15 @@ export interface TimelineEvent {
   title: string;
   institution: string;
   period?: string;
+  /** Overrides the computed span, e.g. a degree counted in semesters. */
+  duration?: string;
   description: string[];
 }
 
-// Ongoing first, then by end date, newest first.
-export const timeline: TimelineEvent[] = [
+// Order here doesn't matter: `timeline` below sorts it.
+const events: TimelineEvent[] = [
   {
-    category: "Pesquisa",
+    category: "Experiência",
     date: "out. 2026",
     title: "Pesquisador voluntário",
     institution: "PMI Goiás Chapter",
@@ -52,9 +54,10 @@ export const timeline: TimelineEvent[] = [
   {
     category: "Formação",
     date: "mar. 2022",
-    title: "Ciência da Computação",
+    title: "Bacharelado em Ciência da Computação",
     institution: "Instituto Federal de Goiás",
     period: "mar. 2022 – dez. 2026",
+    duration: "5 anos",
     description: [
       "Em março de 2022, iniciei o bacharelado em Ciência da Computação no IFG. A graduação reúne minha formação em programação, redes de computadores e bancos de dados às experiências de pesquisa e desenvolvimento de produtos.",
     ],
@@ -91,7 +94,7 @@ export const timeline: TimelineEvent[] = [
     ],
   },
   {
-    category: "Pesquisa",
+    category: "Experiência",
     date: "set. 2024",
     title: "Pesquisa em inteligência artificial",
     institution: "Instituto Federal de Goiás · Anápolis",
@@ -103,7 +106,7 @@ export const timeline: TimelineEvent[] = [
     ],
   },
   {
-    category: "Pesquisa",
+    category: "Experiência",
     date: "set. 2023",
     title: "Um veículo autônomo para aprender construindo",
     institution: "Instituto Federal de Goiás · Anápolis",
@@ -115,7 +118,7 @@ export const timeline: TimelineEvent[] = [
     ],
   },
   {
-    category: "Pesquisa",
+    category: "Experiência",
     date: "jan. 2023",
     title: "Primeiros passos na pesquisa em IA",
     institution: "Instituto Federal de Goiás · Oficinas 4.0",
@@ -197,7 +200,11 @@ export function timelineRange({ period, date }: TimelineEvent) {
 }
 
 // Counts both the first and last month, like LinkedIn: set. 2024 – ago. 2025 is 1 ano.
-export function timelineDuration({ period }: TimelineEvent, now: number) {
+export function timelineDuration(
+  { period, duration }: TimelineEvent,
+  now: number,
+) {
+  if (duration) return duration;
   if (!period) return undefined;
   const [start, end] = period.split(" – ");
   const total =
@@ -210,3 +217,29 @@ export function timelineDuration({ period }: TimelineEvent, now: number) {
   ].filter(Boolean);
   return parts.join(" e ");
 }
+
+// "atual" ends after any real month, so ongoing items sort as the newest.
+const ONGOING = Number.MAX_SAFE_INTEGER;
+
+function endIndex({ period, date }: TimelineEvent) {
+  const end = period?.split(" – ")[1] ?? date;
+  return end === "atual" ? ONGOING : monthIndex(end);
+}
+
+function startIndex({ period, date }: TimelineEvent) {
+  return monthIndex(period?.split(" – ")[0] ?? date);
+}
+
+const weight = (event: TimelineEvent) =>
+  timelineCategories.indexOf(event.category);
+
+// Most recently ended first (ongoing on top); equal ends go by résumé weight,
+// then by start: longest-running first while ongoing, else most recent start.
+export const timeline = events.sort(
+  (a, b) =>
+    endIndex(b) - endIndex(a) ||
+    weight(a) - weight(b) ||
+    (endIndex(a) === ONGOING
+      ? startIndex(a) - startIndex(b)
+      : startIndex(b) - startIndex(a)),
+);

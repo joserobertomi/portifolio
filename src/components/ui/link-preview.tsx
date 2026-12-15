@@ -67,7 +67,7 @@ export const LinkPreview = ({
 
       <HoverCardPrimitive.Root openDelay={50} closeDelay={100}>
         <HoverCardPrimitive.Trigger
-          className={cn("text-black dark:text-white", className)}
+          className={cn("text-foreground", className)}
           href={url}
         >
           {children}
@@ -83,7 +83,7 @@ export const LinkPreview = ({
             <div className="rounded-xl shadow-xl">
               <a
                 href={url}
-                className="block rounded-xl border-2 border-transparent bg-white p-1 shadow dark:bg-zinc-950"
+                className="block rounded-xl border-2 border-transparent bg-background p-1 shadow"
                 style={{ fontSize: 0 }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}

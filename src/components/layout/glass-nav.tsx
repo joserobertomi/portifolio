@@ -10,6 +10,7 @@ const links = [
   { href: "/projects", label: "Projetos" },
   { href: "/artigos", label: "Artigos" },
   { href: "/frases", label: "Frases" },
+  { href: "/contato", label: "Contato" },
 ];
 
 const GlassNav = () => {

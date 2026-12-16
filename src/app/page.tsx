@@ -67,9 +67,11 @@ export default function Home() {
               artificial.
             </p>
             <p>
-              Sou bacharel em Ciência da Computação pelo IFG e gosto de
-              compartilhar o que aprendo: como mentor, ajudei a equipe Verumax a
-              conquistar o 3º lugar na Olimpíada Brasileira de IA Aplicada.
+              Sou bacharel em Ciência da Computação pelo IFG e acredito que a
+              inteligência artificial pode impulsionar o crescimento pessoal e
+              profissional. Como mentor, ajudei a equipe Verumax a conquistar o
+              3º lugar na Olimpíada Brasileira de IA Aplicada, e é esse
+              propósito que quero levar para mais pessoas.
             </p>
             <p>
               Reúno meus{" "}

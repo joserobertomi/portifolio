@@ -1,6 +1,6 @@
+// Also the résumé weight that breaks ties between equal dates, heaviest first.
 export const timelineCategories = [
   "Experiência",
-  "Pesquisa",
   "Formação",
   "Conquistas",
 ] as const;
@@ -11,29 +11,21 @@ export interface TimelineEvent {
   title: string;
   institution: string;
   period?: string;
+  /** Overrides the computed span, e.g. a degree counted in semesters. */
+  duration?: string;
   description: string[];
 }
 
-export const timeline: TimelineEvent[] = [
+// Order here doesn't matter: `timeline` below sorts it.
+const events: TimelineEvent[] = [
   {
-    category: "Pesquisa",
+    category: "Experiência",
     date: "out. 2026",
     title: "Pesquisador voluntário",
     institution: "PMI Goiás Chapter",
     period: "out. 2026 – atual",
     description: [
       "Desde outubro de 2026, participo do PMI Goiás como pesquisador voluntário na área de ciência e tecnologia.",
-    ],
-  },
-  {
-    category: "Experiência",
-    date: "ago. 2026",
-    title: "Mentoria em inteligência artificial",
-    institution: "Colégio Verum",
-    period: "ago. 2026 – atual",
-    description: [
-      "Oriento estudantes na Olimpíada de Inteligência Artificial Aplicada. Apoio as equipes na compreensão dos desafios, na organização do trabalho e na construção de soluções próprias em visão computacional, processamento de linguagem natural e aprendizado de máquina.",
-      "Uma equipe sob minha mentoria avançou para a segunda fase da competição, ficando entre as 50 melhores.",
     ],
   },
   {
@@ -60,6 +52,37 @@ export const timeline: TimelineEvent[] = [
     ],
   },
   {
+    category: "Formação",
+    date: "mar. 2022",
+    title: "Bacharelado em Ciência da Computação",
+    institution: "Instituto Federal de Goiás",
+    period: "mar. 2022 – dez. 2026",
+    duration: "5 anos",
+    description: [
+      "Em março de 2022, iniciei o bacharelado em Ciência da Computação no IFG. A graduação reúne minha formação em programação, redes de computadores e bancos de dados às experiências de pesquisa e desenvolvimento de produtos.",
+    ],
+  },
+  {
+    category: "Conquistas",
+    date: "nov. 2026",
+    title: "3º lugar na Olimpíada Brasileira de IA Aplicada",
+    institution: "Olimpíada Brasileira de IA Aplicada · Colégio Verum",
+    description: [
+      "Como mentor, levei a equipe do Colégio Verum ao 3º lugar da olimpíada. Cada integrante, eu incluído, recebeu R$ 6 mil e um intercâmbio de 30 dias no exterior.",
+    ],
+  },
+  {
+    category: "Experiência",
+    date: "ago. 2026",
+    title: "Mentoria em inteligência artificial",
+    institution: "Colégio Verum",
+    period: "ago. 2026 – nov. 2026",
+    description: [
+      "Orientei estudantes na Olimpíada Brasileira de IA Aplicada. Apoiei as equipes na compreensão dos desafios, na organização do trabalho e na construção de soluções próprias em visão computacional, processamento de linguagem natural e aprendizado de máquina.",
+      "A equipe que orientei ficou em 3º lugar na olimpíada. Cada integrante, eu incluído, recebeu R$ 6 mil e um intercâmbio de 30 dias no exterior.",
+    ],
+  },
+  {
     category: "Experiência",
     date: "abr. 2025",
     title: "Automações e desenvolvimento web",
@@ -71,7 +94,7 @@ export const timeline: TimelineEvent[] = [
     ],
   },
   {
-    category: "Pesquisa",
+    category: "Experiência",
     date: "set. 2024",
     title: "Pesquisa em inteligência artificial",
     institution: "Instituto Federal de Goiás · Anápolis",
@@ -83,7 +106,7 @@ export const timeline: TimelineEvent[] = [
     ],
   },
   {
-    category: "Pesquisa",
+    category: "Experiência",
     date: "set. 2023",
     title: "Um veículo autônomo para aprender construindo",
     institution: "Instituto Federal de Goiás · Anápolis",
@@ -95,7 +118,7 @@ export const timeline: TimelineEvent[] = [
     ],
   },
   {
-    category: "Pesquisa",
+    category: "Experiência",
     date: "jan. 2023",
     title: "Primeiros passos na pesquisa em IA",
     institution: "Instituto Federal de Goiás · Oficinas 4.0",
@@ -114,16 +137,6 @@ export const timeline: TimelineEvent[] = [
     description: [
       "Como bolsista de intercâmbio, participei de um programa que reuniu estudantes do Brasil e de Portugal. Integrei a equipe do desafio de qualificação para a Indústria 4.0 da CANPACK, uma multinacional de origem polonesa.",
       "Aplicamos design thinking para pesquisar o problema, construir uma proposta e apresentá-la no Demoday. A experiência fortaleceu minha liderança, comunicação e colaboração. Em 2023, o programa recebeu o ouro na categoria Cidadania Global do Awards of Excellence da WFCP.",
-    ],
-  },
-  {
-    category: "Formação",
-    date: "mar. 2022",
-    title: "Ciência da Computação",
-    institution: "Instituto Federal de Goiás",
-    period: "mar. 2022 – 2026",
-    description: [
-      "Em março de 2022, iniciei o bacharelado em Ciência da Computação no IFG. A graduação reúne minha formação em programação, redes de computadores e bancos de dados às experiências de pesquisa e desenvolvimento de produtos.",
     ],
   },
   {
@@ -151,3 +164,82 @@ export function filterTimeline(category: string) {
     (event) => category === "Tudo" || event.category === category,
   );
 }
+
+const months = [
+  "jan.",
+  "fev.",
+  "mar.",
+  "abr.",
+  "mai.",
+  "jun.",
+  "jul.",
+  "ago.",
+  "set.",
+  "out.",
+  "nov.",
+  "dez.",
+];
+
+// "out. 2025" -> months since year 0, so two dates subtract into a span.
+function monthIndex(date: string) {
+  const [month, year] = date.split(" ");
+  const index = months.indexOf(month);
+  if (index < 0) throw new Error(`Unknown month in "${date}"`);
+  return Number(year) * 12 + index;
+}
+
+export function currentMonthIndex(now = new Date()) {
+  return now.getFullYear() * 12 + now.getMonth();
+}
+
+// Side label: when it ended ("Atual" while ongoing) over when it started.
+export function timelineRange({ period, date }: TimelineEvent) {
+  if (!period) return { end: date };
+  const [start, end] = period.split(" – ");
+  return { start, end: end === "atual" ? "Atual" : end };
+}
+
+// Counts both the first and last month, like LinkedIn: set. 2024 – ago. 2025 is 1 ano.
+export function timelineDuration(
+  { period, duration }: TimelineEvent,
+  now: number,
+) {
+  if (duration) return duration;
+  if (!period) return undefined;
+  const [start, end] = period.split(" – ");
+  const total =
+    (end === "atual" ? now : monthIndex(end)) - monthIndex(start) + 1;
+  const years = Math.floor(total / 12);
+  const rest = total % 12;
+  const parts = [
+    years && `${years} ${years === 1 ? "ano" : "anos"}`,
+    rest && `${rest} ${rest === 1 ? "mês" : "meses"}`,
+  ].filter(Boolean);
+  return parts.join(" e ");
+}
+
+// "atual" ends after any real month, so ongoing items sort as the newest.
+const ONGOING = Number.MAX_SAFE_INTEGER;
+
+function endIndex({ period, date }: TimelineEvent) {
+  const end = period?.split(" – ")[1] ?? date;
+  return end === "atual" ? ONGOING : monthIndex(end);
+}
+
+function startIndex({ period, date }: TimelineEvent) {
+  return monthIndex(period?.split(" – ")[0] ?? date);
+}
+
+const weight = (event: TimelineEvent) =>
+  timelineCategories.indexOf(event.category);
+
+// Most recently ended first (ongoing on top); equal ends go by résumé weight,
+// then by start: longest-running first while ongoing, else most recent start.
+export const timeline = events.sort(
+  (a, b) =>
+    endIndex(b) - endIndex(a) ||
+    weight(a) - weight(b) ||
+    (endIndex(a) === ONGOING
+      ? startIndex(a) - startIndex(b)
+      : startIndex(b) - startIndex(a)),
+);

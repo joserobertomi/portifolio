@@ -23,15 +23,22 @@ interface TimelineProps {
   controls?: React.ReactNode;
 }
 
-export const Timeline = ({ data, heading, description, controls }: TimelineProps) => {
+export const Timeline = ({
+  data,
+  heading,
+  description,
+  controls,
+}: TimelineProps) => {
   const ref = useRef<HTMLOListElement>(null);
   const markerPositions = useRef<number[]>([]);
   // List top (document px) and the viewport line the progress tip rides on.
   const track = useRef({ top: 0, anchor: 0 });
-  const [height, setHeight] = useState(0);
+  const [line, setLine] = useState({ start: 0, end: 0 });
   const [activeStep, setActiveStep] = useState(-1);
   const reducedMotion = useReducedMotion();
   const progress = useMotionValue(0);
+  // The drawn line runs dot to dot, so its fill is measured from the first dot.
+  const fill = useMotionValue(0);
   const { scrollY } = useScroll();
 
   const update = useCallback(
@@ -42,9 +49,15 @@ export const Timeline = ({ data, heading, description, controls }: TimelineProps
         length,
       );
       progress.set(length ? reached / length : 0);
-      setActiveStep(getTimelineStep(progress.get(), markerPositions.current, length));
+      const start = markerPositions.current[0] ?? 0;
+      fill.set(
+        length > start ? Math.max(reached - start, 0) / (length - start) : 0,
+      );
+      setActiveStep(
+        getTimelineStep(progress.get(), markerPositions.current, length),
+      );
     },
-    [progress],
+    [progress, fill],
   );
 
   useMotionValueEvent(scrollY, "change", update);
@@ -67,13 +80,17 @@ export const Timeline = ({ data, heading, description, controls }: TimelineProps
       const top = bounds.top + window.scrollY;
       // The tip sits at mid-screen, or lower when the page can't scroll the
       // last marker that far up — so the line always completes on the last dot.
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
       const lastAtBottom = top + last - maxScroll;
       track.current = {
         top,
-        anchor: Math.min(Math.max(window.innerHeight / 2, lastAtBottom), window.innerHeight),
+        anchor: Math.min(
+          Math.max(window.innerHeight / 2, lastAtBottom),
+          window.innerHeight,
+        ),
       };
-      setHeight(last);
+      setLine({ start: markerPositions.current[0] ?? 0, end: last });
       update(window.scrollY);
     };
 
@@ -129,16 +146,19 @@ export const Timeline = ({ data, heading, description, controls }: TimelineProps
                 <div
                   aria-hidden="true"
                   data-timeline-marker=""
-                  data-state={current ? "active" : reached ? "complete" : "pending"}
-                  className="absolute top-0 left-0 z-10 flex h-8 w-8 items-center justify-center bg-background"
+                  data-state={
+                    current ? "active" : reached ? "complete" : "pending"
+                  }
+                  className="absolute top-0 left-0 z-10 flex h-8 w-8 items-center justify-center"
                 >
+                  {/* Sits on the line: the solid background hides it only under the dot. */}
                   <div className="relative h-3 w-3 rounded-full border border-foreground/30 bg-background">
                     <span
                       style={{
                         opacity: reached ? 1 : 0,
-                        transform: current ? "scale(1.25)" : "scale(1)",
+                        transform: reached ? "scale(1)" : "scale(0.4)",
                       }}
-                      className="absolute inset-0 rounded-full bg-foreground dark:shadow-[0_0_10px_var(--foreground)] transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none"
+                      className={`absolute -inset-px rounded-full bg-foreground transition-[opacity,transform,box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${current ? "shadow-[0_0_0_4px_color-mix(in_oklab,var(--foreground)_15%,transparent)]" : ""}`}
                     />
                   </div>
                 </div>
@@ -147,9 +167,7 @@ export const Timeline = ({ data, heading, description, controls }: TimelineProps
                     {item.title}
                   </p>
                 </div>
-                <div className="relative min-w-0 flex-1">
-                  {item.content}
-                </div>
+                <div className="relative min-w-0 flex-1">{item.content}</div>
               </li>
             );
           })}
@@ -157,15 +175,16 @@ export const Timeline = ({ data, heading, description, controls }: TimelineProps
         <div
           aria-hidden="true"
           style={{
-            height: height + "px",
+            top: line.start + "px",
+            height: line.end - line.start + "px",
           }}
-          className="pointer-events-none absolute top-0 left-9 max-h-full w-0.5 -translate-x-1/2 bg-foreground/15 sm:left-12"
+          className="pointer-events-none absolute left-9 w-0.5 -translate-x-1/2 rounded-full bg-foreground/15 sm:left-12"
         >
           <motion.div
             style={{
-              scaleY: reducedMotion ? 1 : progress,
+              scaleY: reducedMotion ? 1 : fill,
             }}
-            className="absolute inset-0 origin-top bg-foreground dark:shadow-[0_0_12px_var(--foreground)]"
+            className="absolute inset-0 origin-top rounded-full bg-foreground"
           />
         </div>
       </div>

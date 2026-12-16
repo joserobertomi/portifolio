@@ -140,11 +140,17 @@ export default function Home() {
               <a href="#trajetoria" className={bioLinkClass}>
                 trajetória completa
               </a>{" "}
-              está logo abaixo. Para conversar, acesse meus{" "}
-              <Link href="/contato" className={bioLinkClass}>
-                contatos
-              </Link>{" "}
-              e vamos trocar uma ideia.
+              está logo abaixo. Para trocar uma ideia, me chame no{" "}
+              <a
+                href="https://www.linkedin.com/in/joserobertomi/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn (abre em uma nova aba)"
+                className={bioLinkClass}
+              >
+                LinkedIn
+              </a>
+              .
             </p>
           </div>
         </div>

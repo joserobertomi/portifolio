@@ -31,7 +31,7 @@ const events: TimelineEvent[] = [
   {
     category: "Experiência",
     date: "jan. 2026",
-    title: "Engenharia de software na SADI",
+    title: "Engenheiro de software",
     institution: "SADI · São Paulo, remoto",
     period: "jan. 2026 – atual",
     description: [
@@ -42,11 +42,11 @@ const events: TimelineEvent[] = [
   {
     category: "Experiência",
     date: "out. 2025",
-    title: "Produtos e projetos de inovação",
+    title: "Engenheiro de software",
     institution: "Instituto de Tecnologia Anexo Brasil · Goiânia, híbrido",
     period: "out. 2025 – atual",
     description: [
-      "Como engenheiro de software, atuo no desenvolvimento de novos produtos e na gestão de projetos de inovação, conectando objetivos de negócio, decisões técnicas e entregas.",
+      "Atuo no desenvolvimento de novos produtos e na gestão de projetos de inovação, conectando objetivos de negócio, decisões técnicas e entregas.",
       "Trabalhei na SADI Indústria, com visão computacional e IoT para acompanhar ativos, colaboradores e o uso de EPIs, e no Transporte Inteligente, uma solução de localização e logística para a segurança de alunos no transporte escolar.",
       "Também montei um time de agentes de IA para planejamento de conteúdo, copywriting e acompanhamento de indicadores de marketing. No MedScript, participei de uma solução para apoiar médicos e facilitar a jornada do paciente.",
     ],
@@ -68,24 +68,24 @@ const events: TimelineEvent[] = [
     title: "3º lugar na Olimpíada Brasileira de IA Aplicada",
     institution: "Olimpíada Brasileira de IA Aplicada · Colégio Verum",
     description: [
-      "Como mentor, levei a equipe do Colégio Verum ao 3º lugar da olimpíada. Cada integrante, eu incluído, recebeu R$ 6 mil e um intercâmbio de 30 dias no exterior.",
+      "Como mentor, levei a equipe do Colégio Verum ao 3º lugar da olimpíada, que começou com mais de 600 equipes inscritas. Cada integrante, eu incluído, recebeu R$ 6 mil e um intercâmbio de 30 dias no exterior.",
     ],
   },
   {
     category: "Experiência",
     date: "ago. 2026",
-    title: "Mentoria em inteligência artificial",
+    title: "Mentor em IA",
     institution: "Colégio Verum",
     period: "ago. 2026 – nov. 2026",
     description: [
-      "Orientei estudantes na Olimpíada Brasileira de IA Aplicada. Apoiei as equipes na compreensão dos desafios, na organização do trabalho e na construção de soluções próprias em visão computacional, processamento de linguagem natural e aprendizado de máquina.",
-      "A equipe que orientei ficou em 3º lugar na olimpíada. Cada integrante, eu incluído, recebeu R$ 6 mil e um intercâmbio de 30 dias no exterior.",
+      "Orientei estudantes do Colégio Verum na Olimpíada Brasileira de IA Aplicada, que passou por uma etapa online e outra presencial. Ensinei lógica de programação em Python e conceitos de aprendizado de máquina e redes neurais, e apoiei a equipe na organização do trabalho e na construção das soluções.",
+      "Na final, a equipe desenhou uma solução baseada em inteligência artificial para o Governo do Estado de Goiás e ficou em 3º lugar.",
     ],
   },
   {
     category: "Experiência",
     date: "abr. 2025",
-    title: "Automações e desenvolvimento web",
+    title: "Analista de automação",
     institution: "CDI Premium · Goiânia, presencial",
     period: "abr. 2025 – out. 2025",
     description: [
@@ -96,11 +96,11 @@ const events: TimelineEvent[] = [
   {
     category: "Experiência",
     date: "set. 2024",
-    title: "Pesquisa em inteligência artificial",
+    title: "Bolsista de pesquisa em IA",
     institution: "Instituto Federal de Goiás · Anápolis",
     period: "set. 2024 – ago. 2025",
     description: [
-      "Como bolsista de pesquisa, desenvolvi um identificador de perdas na produção de leite a partir de perturbações nas curvas de lactação, em parceria com a pós-graduação em Inteligência Artificial do IFG.",
+      "Desenvolvi um identificador de perdas na produção de leite a partir de perturbações nas curvas de lactação, em parceria com a pós-graduação em Inteligência Artificial do IFG.",
       "Estruturei o estudo pela metodologia KDD e tratei séries temporais com NumPy, SciPy e scikit-learn. Comparei métodos estatísticos e modelos de aprendizado de máquina para distinguir quedas persistentes das variações normais da produção.",
       "Estudei arquiteturas de redes neurais, incluindo MLPs e autoencoders, e aprofundei meus conhecimentos em aprendizado profundo com PyTorch.",
     ],
@@ -108,11 +108,11 @@ const events: TimelineEvent[] = [
   {
     category: "Experiência",
     date: "set. 2023",
-    title: "Um veículo autônomo para aprender construindo",
+    title: "Bolsista de pesquisa em robótica",
     institution: "Instituto Federal de Goiás · Anápolis",
     period: "set. 2023 – ago. 2024",
     description: [
-      "Como bolsista de pesquisa em robótica, desenvolvi um protótipo de veículo autônomo que seguia uma pista modular por visão computacional, mesmo com reflexos e variações de luminosidade.",
+      "Desenvolvi um protótipo de veículo autônomo que seguia uma pista modular por visão computacional, mesmo com reflexos e variações de luminosidade.",
       "Integrei Raspberry Pi, câmera e motores, programei a navegação com Python e OpenCV e usei detecção de bordas e um controlador simples para orientar o veículo. Construí o chassi com impressão 3D e organizei o projeto com Git.",
       "Os testes e a investigação de falhas de hardware e software aprofundaram meus conhecimentos em Linux, redes, robótica e IoT.",
     ],
@@ -120,11 +120,11 @@ const events: TimelineEvent[] = [
   {
     category: "Experiência",
     date: "jan. 2023",
-    title: "Primeiros passos na pesquisa em IA",
+    title: "Pesquisador voluntário",
     institution: "Instituto Federal de Goiás · Oficinas 4.0",
     period: "jan. 2023 – out. 2023",
     description: [
-      "Como pesquisador voluntário, participei do Oficinas 4.0, um projeto em parceria com a Prefeitura de Anápolis para criar uma plataforma inteligente de recomendação de vagas e candidatos.",
+      "Participei do Oficinas 4.0, um projeto em parceria com a Prefeitura de Anápolis para criar uma plataforma inteligente de recomendação de vagas e candidatos. A ideia era usar IA para aproximar quem procurava emprego das empresas que precisavam contratar.",
       "Realizei testes e atividades de QA, validando funcionalidades e identificando falhas para orientar melhorias. Nesse período, aprofundei meus conhecimentos em modelos de linguagem e participei de cursos de gestão de projetos, programação, IA e Indústria 4.0.",
     ],
   },
@@ -140,21 +140,23 @@ const events: TimelineEvent[] = [
     ],
   },
   {
-    category: "Conquistas",
-    date: "dez. 2021",
-    title: "Prata nacional na Olimpíada Brasileira de Robótica",
-    institution: "Olimpíada Brasileira de Robótica",
+    category: "Formação",
+    date: "fev. 2015",
+    title: "Curso de inglês",
+    institution: "Cultura Inglesa",
+    period: "fev. 2015 – dez. 2020",
     description: [
-      "Conquistei a medalha de prata na etapa nacional da OBR em uma prova individual de conhecimentos em tecnologia.",
+      "Estudei inglês na Cultura Inglesa de 2015 a 2020 e concluí o nível avançado.",
     ],
   },
   {
     category: "Conquistas",
-    date: "nov. 2021",
-    title: "Robótica, programação e a primeira conquista em equipe",
+    date: "dez. 2021",
+    title: "Duas pratas na Olimpíada Brasileira de Robótica",
     institution: "Olimpíada Brasileira de Robótica",
     description: [
-      "Com minha equipe, conquistei a medalha de prata na etapa estadual da OBR. Programamos um robô em um ambiente virtual para seguir um percurso e resgatar vítimas simuladas. Foi nesse projeto que aprendi lógica de programação e a resolver desafios técnicos em equipe.",
+      "Na etapa estadual, conquistei a prata com minha equipe: programamos um robô em um ambiente virtual para seguir um percurso e resgatar vítimas simuladas. Foi nesse projeto que aprendi lógica de programação e a resolver desafios técnicos em equipe.",
+      "Na etapa nacional, conquistei outra prata, desta vez em uma prova individual de conhecimentos em tecnologia.",
     ],
   },
 ];

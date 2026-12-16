@@ -14,19 +14,19 @@ test("Tudo runs newest end first, with résumé weight breaking ties", () => {
   assert.deepEqual(
     filterTimeline("Tudo").map((event) => event.title),
     [
-      "Produtos e projetos de inovação",
-      "Engenharia de software na SADI",
+      "Engenheiro de software",
+      "Engenheiro de software",
       "Pesquisador voluntário",
       "Bacharelado em Ciência da Computação",
-      "Mentoria em inteligência artificial",
+      "Mentor em IA",
       "3º lugar na Olimpíada Brasileira de IA Aplicada",
-      "Automações e desenvolvimento web",
-      "Pesquisa em inteligência artificial",
-      "Um veículo autônomo para aprender construindo",
-      "Primeiros passos na pesquisa em IA",
+      "Analista de automação",
+      "Bolsista de pesquisa em IA",
+      "Bolsista de pesquisa em robótica",
+      "Pesquisador voluntário",
       "Inovação em uma equipe multidisciplinar",
-      "Prata nacional na Olimpíada Brasileira de Robótica",
-      "Robótica, programação e a primeira conquista em equipe",
+      "Duas pratas na Olimpíada Brasileira de Robótica",
+      "Curso de inglês",
     ],
   );
 });
@@ -71,23 +71,23 @@ test("every period in the timeline parses", () => {
 
 const expectedTitles = {
   Experiência: [
-    "Produtos e projetos de inovação",
-    "Engenharia de software na SADI",
+    "Engenheiro de software",
+    "Engenheiro de software",
     "Pesquisador voluntário",
-    "Mentoria em inteligência artificial",
-    "Automações e desenvolvimento web",
-    "Pesquisa em inteligência artificial",
-    "Um veículo autônomo para aprender construindo",
-    "Primeiros passos na pesquisa em IA",
+    "Mentor em IA",
+    "Analista de automação",
+    "Bolsista de pesquisa em IA",
+    "Bolsista de pesquisa em robótica",
+    "Pesquisador voluntário",
   ],
   Formação: [
     "Bacharelado em Ciência da Computação",
     "Inovação em uma equipe multidisciplinar",
+    "Curso de inglês",
   ],
   Conquistas: [
     "3º lugar na Olimpíada Brasileira de IA Aplicada",
-    "Prata nacional na Olimpíada Brasileira de Robótica",
-    "Robótica, programação e a primeira conquista em equipe",
+    "Duas pratas na Olimpíada Brasileira de Robótica",
   ],
 };
 

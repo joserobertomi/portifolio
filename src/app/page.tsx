@@ -49,7 +49,6 @@ export default function Home() {
           >
             Engenheiro de software e empreendedor
           </p>
-          {/* SADI, Anexo and the olympiad become links once the URLs arrive. */}
           <div
             style={{ "--i": 3 } as React.CSSProperties}
             className={`mt-8 space-y-5 text-base leading-relaxed text-foreground/80 md:text-lg ${heroIn}`}
@@ -60,18 +59,73 @@ export default function Home() {
               transformar essa curiosidade em ferramentas que ajudem pessoas.
             </p>
             <p>
-              Hoje, na SADI, contribuo para uma plataforma de visão
-              computacional e IA que acompanha mais de 240 mil estudantes. No
-              Instituto de Tecnologia Anexo Brasil, conduzo projetos de
-              inovação, construindo soluções baseadas em dados e inteligência
-              artificial.
+              Hoje, na{" "}
+              <a
+                href="https://sadiedu.com.br/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="SADI (abre em uma nova aba)"
+                className={bioLinkClass}
+              >
+                SADI
+              </a>
+              , contribuo para uma plataforma de visão computacional e IA que
+              acompanha mais de 240 mil estudantes. No{" "}
+              <a
+                href="https://www.instagram.com/instituto.anexo/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instituto de Tecnologia Anexo Brasil no Instagram (abre em uma nova aba)"
+                className={bioLinkClass}
+              >
+                Instituto de Tecnologia Anexo Brasil
+              </a>
+              , conduzo projetos de inovação, construindo soluções baseadas em
+              dados e inteligência artificial.
             </p>
             <p>
-              Sou bacharel em Ciência da Computação pelo IFG e acredito que a
-              inteligência artificial pode impulsionar o crescimento pessoal e
-              profissional. Como mentor, ajudei a equipe Verumax a conquistar o
-              3º lugar na Olimpíada Brasileira de IA Aplicada, e é esse
-              propósito que quero levar para mais pessoas.
+              Sou bacharel em Ciência da Computação pelo{" "}
+              <a
+                href="https://bcc.ifg.edu.br/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="IFG, curso de Ciência da Computação (abre em uma nova aba)"
+                className={bioLinkClass}
+              >
+                IFG
+              </a>{" "}
+              e acredito que a inteligência artificial pode impulsionar o
+              crescimento pessoal e profissional. Como mentor, ajudei a equipe{" "}
+              <a
+                href="https://www.instagram.com/p/DfTQMELDa_j/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Equipe Verumax no Instagram (abre em uma nova aba)"
+                className={bioLinkClass}
+              >
+                Verumax
+              </a>{" "}
+              a conquistar o 3º lugar na{" "}
+              <a
+                href="https://olimpiadadeia.ceia.digital/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Olimpíada Brasileira de IA Aplicada (abre em uma nova aba)"
+                className={bioLinkClass}
+              >
+                Olimpíada Brasileira de IA Aplicada
+              </a>
+              , organizada pelo{" "}
+              <a
+                href="https://ceia.ufg.br/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="CEIA, Centro de Excelência em Inteligência Artificial da UFG (abre em uma nova aba)"
+                className={bioLinkClass}
+              >
+                CEIA
+              </a>
+              , e é esse propósito que quero levar para mais pessoas.
             </p>
             <p>
               Reúno meus{" "}
@@ -86,17 +140,11 @@ export default function Home() {
               <a href="#trajetoria" className={bioLinkClass}>
                 trajetória completa
               </a>{" "}
-              está logo abaixo. Para conversar, me chame no{" "}
-              <a
-                href="https://www.linkedin.com/in/joserobertomi/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn (abre em uma nova aba)"
-                className={bioLinkClass}
-              >
-                LinkedIn
-              </a>
-              .
+              está logo abaixo. Para conversar, acesse meus{" "}
+              <Link href="/contato" className={bioLinkClass}>
+                contatos
+              </Link>{" "}
+              e vamos trocar uma ideia.
             </p>
           </div>
         </div>

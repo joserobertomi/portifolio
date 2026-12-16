@@ -6,7 +6,11 @@ export const metadata: Metadata = {
 
 const channels = [
   { label: "E-mail", value: "seu@email.com", href: "mailto:seu@email.com" },
-  { label: "LinkedIn", value: "linkedin.com/in/seu-usuario", href: "#" },
+  {
+    label: "LinkedIn",
+    value: "linkedin.com/in/joserobertomi",
+    href: "https://www.linkedin.com/in/joserobertomi/",
+  },
   {
     label: "GitHub",
     value: "github.com/joserobertomi",
@@ -21,8 +25,8 @@ export default function ContatoPage() {
         Converse comigo
       </h1>
       <p className="max-w-lg text-sm opacity-70 md:text-base">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-        eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+        tempor incididunt ut labore et dolore magna aliqua.
       </p>
 
       <ul className="flex flex-col gap-3">

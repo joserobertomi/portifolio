@@ -65,6 +65,8 @@ export default function TimelineSection({ now }: { now: number }) {
           <>
             <ToggleGroup
               type="single"
+              // One row on any phone: narrow screens scroll it sideways, edge to edge.
+              className="-mx-5 overflow-x-auto px-5 py-1 [scrollbar-width:none] sm:mx-0 sm:overflow-visible sm:px-0"
               value={category}
               onValueChange={(value) => {
                 if (value) setCategory(value);

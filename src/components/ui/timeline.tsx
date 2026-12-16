@@ -141,7 +141,7 @@ export const Timeline = ({
               <li
                 key={item.id}
                 aria-current={current ? "step" : undefined}
-                className="relative flex items-start gap-5 md:gap-10"
+                className="relative flex items-start gap-3 md:gap-10"
               >
                 <div
                   aria-hidden="true"

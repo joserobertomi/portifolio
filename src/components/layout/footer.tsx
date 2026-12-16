@@ -2,7 +2,7 @@ import { contactChannels } from "@/data/contact";
 
 const Footer = () => {
   return (
-    <footer className="mt-auto flex w-full flex-col-reverse items-center gap-x-6 border-t border-foreground/10 px-6 pt-4 pb-24 text-sm sm:flex-row sm:justify-center sm:pb-4">
+    <footer className="mt-auto flex w-full flex-col-reverse items-center gap-x-6 border-t border-foreground/10 px-6 py-4 text-sm sm:flex-row sm:justify-center">
       <p className="opacity-60">
         © {new Date().getFullYear()} José Roberto Mendonça
       </p>

@@ -25,7 +25,7 @@ export default function Home() {
       {/* Fills the first screen, so the timeline arrives on the first scroll. */}
       <section
         aria-label="Sobre José Roberto"
-        className="flex min-h-svh w-full items-center justify-center px-5 pt-12 pb-24 sm:px-8 sm:pt-28 sm:pb-16"
+        className="flex min-h-svh w-full items-center justify-center px-5 pt-12 pb-10 sm:px-8 sm:pt-28 sm:pb-16"
       >
         <div className="flow-root w-full max-w-3xl">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -35,7 +35,7 @@ export default function Home() {
             width={224}
             height={224}
             style={{ "--i": 0 } as React.CSSProperties}
-            className={`mb-8 h-28 w-28 rounded-full object-cover md:float-right md:mb-6 md:ml-10 md:h-48 md:w-48 lg:h-56 lg:w-56 ${heroIn}`}
+            className={`mx-auto mb-8 h-28 w-28 rounded-full object-cover md:float-right md:mx-0 md:mb-6 md:ml-10 md:h-48 md:w-48 lg:h-56 lg:w-56 ${heroIn}`}
           />
           <h1
             style={{ "--i": 1 } as React.CSSProperties}
